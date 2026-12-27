@@ -10,6 +10,8 @@ Code examples for getting **public tenders and contract awards** from five offic
 
 All three read the **official JSON APIs** of the source portals. No HTML scraping, no logins, no proxies.
 
+Choosing a feed? See [which public tender feed to use](GUIDE-public-tender-feeds.md): TED, Find a Tender, Contracts Finder, AusTender and the World Bank compared.
+
 ## Why not call each official API directly?
 
 You can, and for a single portal that is often the right choice. The official APIs are free. The work starts when you need more than one:
