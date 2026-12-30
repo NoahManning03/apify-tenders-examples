@@ -10,6 +10,16 @@ Code examples for getting **public tenders and contract awards** from five offic
 
 All three read the **official JSON APIs** of the source portals. No HTML scraping, no logins, no proxies.
 
+## Which Actor do I need?
+
+| If you want to... | Use | Link |
+| --- | --- | --- |
+| Pull a list of matching tenders now (by keyword, country, CPV, value or date) | Global Public Tenders Search | https://apify.com/scrapershop/public-tenders-search |
+| Get the full record for notices you already found (description, lots, documents, award details) | Tender Notice Detail | https://apify.com/scrapershop/tender-notice-detail |
+| Get alerted only when something is new, amended or newly awarded | Public Tender Alerts & Awards Monitor | https://apify.com/scrapershop/tender-alerts-monitor |
+
+A common setup: run **Search** once to size the market, schedule **Monitor** daily for new notices, and call **Detail** only for the notices worth reading. All three return the same core fields, so one parser handles every output.
+
 Choosing a feed? See [which public tender feed to use](GUIDE-public-tender-feeds.md): TED, Find a Tender, Contracts Finder, AusTender and the World Bank compared.
 
 ## Why not call each official API directly?
@@ -84,6 +94,23 @@ Detail adds `description`, `lots[]`, `document_urls[]`, `award_details`, `amendm
 ## Tested
 
 All five snippets were run on 8 December 2026 with the owning account's token, before the Actors went public, and each returned data (search: 50 rows; detail: 5 notices, one per source; monitor: first-run seeding, 14 alerts for the "IT services" watchlist).
+
+## Public procurement data resources
+
+Official sources and open projects worth knowing, whether or not you use our Actors:
+
+**Official feeds and docs**
+- [TED Search API docs](https://docs.ted.europa.eu/api/latest/search.html) - EU notices, expert-query syntax
+- [Find a Tender](https://www.find-tender.service.gov.uk/) - UK above-threshold notices, OCDS API
+- [Contracts Finder](https://www.contractsfinder.service.gov.uk/) - UK notices and awards, OCDS API
+- [AusTender](https://www.tenders.gov.au/) - Australian Government contract notices
+- [World Bank procurement notices](https://projects.worldbank.org/en/projects-operations/procurement) - procurement under World Bank financed projects
+- [Open Contracting Data Standard](https://standard.open-contracting.org/) - the schema behind the UK and Australian OCDS feeds
+- [Open Contracting Partnership: data registry](https://data.open-contracting.org/) - OCDS datasets from many countries
+
+**Open-source lists**
+- [awesome-public-datasets: Government](https://github.com/awesomedata/awesome-public-datasets#government) - includes public procurement datasets
+- [makegov/awesome-procurement-data](https://github.com/makegov/awesome-procurement-data) - US federal procurement data resources
 
 ## License
 
